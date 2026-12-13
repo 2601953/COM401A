@@ -16,6 +16,7 @@ def main():
         "View columns",
         "Count entries",
         "Count entries where <column> matches <data>",
+        "View entries where <column> matches <data>",
         "Analyse entries where <column> matches <data>",
         "View averages of <columns> where <column> matches <data>"
     ]
@@ -47,6 +48,15 @@ def main():
                 column = input_helper.get_string(headers)
                 print("What data would you like to search for?")
                 data = input(INPUT_STYLE)
+                matching_rows = csv.filter_rows_matching(headers, rows, column, data)
+                print(headers)
+                for row in matching_rows:
+                    print(row)
+            case 4:
+                print("Which column would you like to check?")
+                column = input_helper.get_string(headers)
+                print("What data would you like to search for?")
+                data = input(INPUT_STYLE)
                 print(f"\nOut of all entries where {column} contains {data}")
                 analysis = csv.analyse_entries_containing(headers, rows, column, data)
 
@@ -61,7 +71,7 @@ def main():
                         else:
                             for value, stats in counts.items():
                                 print(f"    - {value}: {stats['ratio']}")
-            case 4:
+            case 5:
                 print("Which column would you like to check?")
                 column = input_helper.get_string(headers, INPUT_STYLE)
                 print("What data would you like to search for?")
