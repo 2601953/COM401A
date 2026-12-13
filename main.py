@@ -18,7 +18,8 @@ def main():
         "Count entries where <column> matches <data>",
         "View entries where <column> matches <data>",
         "Analyse entries where <column> matches <data>",
-        "View averages of <columns> where <column> matches <data>"
+        "View averages of <columns> where <column> matches <data>",
+        "Sort records by column"
     ]
 
     while True:
@@ -86,6 +87,13 @@ def main():
                     for column_name, average_value in averages.items():
                         display_value = f"{average_value}" if average_value is not None else "No numeric data"
                         print(f"    - {column_name}: {display_value}")
+            case 6:
+                print("Which column would you like to sort by?")
+                column = input_helper.get_string(headers, INPUT_STYLE)
+                sorted_rows = csv.sort_rows_by_column(headers, rows, column)
+                print(headers)
+                for row in sorted_rows:
+                    print(row)
         print()
             
             

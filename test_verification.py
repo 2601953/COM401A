@@ -83,3 +83,11 @@ def test_quicksort_matches_sorted_order():
     expected_order = ["Late", "Delivered", "Failed", "Cancelled"]
 
     assert [name for name, _ in sorted_custom] == expected_order
+
+def test_sort_rows_by_column_sorts_numeric_values_and_preserves_input():
+    headers = ["name", "attempts"]
+    rows = [["A", "10"], ["B", "2"], ["C", "1"]]
+
+    sorted_rows = parse_csv.sort_rows_by_column(headers, rows, "attempts")
+
+    assert sorted_rows == [["C", "1"], ["B", "2"], ["A", "10"]]

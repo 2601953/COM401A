@@ -6,6 +6,8 @@ def sort_key(item):
 # Pythons built in sorted() method using timsort would be more efficient, O(n log n) and is run in C
 # But i need a custom sort algorithm
 def quicksort(items, key=sort_key):
+    # ITEM structure: (label(e.g. FAILED), {stats dict})
+    
     # len 0 or 1, already sorted
     if len(items) <= 1:
         return list(items)

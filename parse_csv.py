@@ -59,6 +59,34 @@ def filter_rows_matching(headers, rows, column, data, case_sensitive=False):
 
     return matching_rows
 
+def sort_rows_by_column(headers, rows, column):
+    column_index = headers.index(column)
+    values = [
+        row[column_index].strip()
+        for row in rows
+        if len(row) > column_index and row[column_index].strip()
+    ]
+
+    numeric = True
+    for value in values:
+        try:
+            float(value)
+        except ValueError:
+            numeric = False
+            break
+
+    def sort_key(row):
+        if len(row) <= column_index:
+            return (1, 0 if numeric else "")
+
+        value = row[column_index].strip()
+        if not value:
+            return (1, 0 if numeric else "")
+
+        return (0, float(value) if numeric else value.casefold())
+
+    return sorter.quicksort(rows, key=sort_key)
+
 # Params: headers, rows, column, data, case sensitivty, columns to ignore
 # Returns: Dictionary of (K: column : V: Dictionary of (K: Value : V: Count, Total, Ratio (str)))  
 # Purpose: Allow the user to analyse their data by viewing different statistics
@@ -108,6 +136,7 @@ def analyse_entries_containing(headers, rows, column, data, case_sensitive = Fal
 
     # Sort each columns tallies by count then label
     for header, counts in analysis.items():
+        print(list(counts.items()))
         sorted_items = sorter.quicksort(list(counts.items()))
         analysis[header] = dict(sorted_items)
 
