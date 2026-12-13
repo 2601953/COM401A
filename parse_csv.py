@@ -100,6 +100,10 @@ def analyse_entries_containing(headers, rows, column, data, case_sensitive = Fal
             # Add a ratio stat
             stats["ratio"] = f"{stats['count']}/{total_matches}"
 
+    for header, counts in analysis.items():
+        for value, stats, in counts.items():
+            stats["percentage"] = f"{(stats['count']/total_matches)*100:.1f}%"
+
     # Sort each columns tallies by count then label
     for header, counts in analysis.items():
         sorted_items = sorter.quicksort(list(counts.items()))
@@ -107,7 +111,7 @@ def analyse_entries_containing(headers, rows, column, data, case_sensitive = Fal
 
     return analysis
 
-def average_entries_containing(headers, rows, column, data, case_sensitive=False, ignored_columns=[""], average_rows=["latitude", "longitude", "parcel_weight", "distance_km", "attempts", "delivery_cost"]):
+def average_entries_containing(headers, rows, column, data, case_sensitive=False, ignored_columns=[""], average_rows=["latitude", "longitude", "parcel_weight_kgz`x", "distance_km", "attempts", "delivery_cost"]):
     ignored_set = set(ignored_columns)
 
     # Filter rows

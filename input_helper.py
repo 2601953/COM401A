@@ -10,7 +10,7 @@ def get_int(min, max, error_message = "invalid input", input_style = ">> "):
                 if(user_in < min or user_in > max):
                     print(error_message)
             return user_in
-        except:
+        except ValueError:
             print(error_message)
             continue
 
