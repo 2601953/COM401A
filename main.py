@@ -32,7 +32,7 @@ def main():
         
         match action:
             case -1:
-                quit()
+                return
             case 0:
                 print(headers)
             case 1:
@@ -70,7 +70,7 @@ def main():
                             print("    (No data)")
                         else:
                             for value, stats in counts.items():
-                                print(f"    - {value}: {stats['ratio']}")
+                                print(f"    - {value}: {stats['ratio']} | {stats['percentage']}")
             case 5:
                 print("Which column would you like to check?")
                 column = input_helper.get_string(headers, INPUT_STYLE)
