@@ -102,7 +102,9 @@ def analyse_entries_containing(headers, rows, column, data, case_sensitive = Fal
 
     for header, counts in analysis.items():
         for value, stats, in counts.items():
-            stats["percentage"] = f"{(stats['count']/total_matches)*100:.1f}%"
+            # Prevent div/0 error
+            percentage = (stats["count"] / total_matches) * 100 if total_matches else 0
+            stats["percentage"] = f"{percentage:.1f}%"
 
     # Sort each columns tallies by count then label
     for header, counts in analysis.items():
