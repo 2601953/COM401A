@@ -102,11 +102,7 @@ def analyse_entries_containing(headers, rows, column, data, case_sensitive = Fal
 
     # Sort each columns tallies by count then label
     for header, counts in analysis.items():
-        sorted_items = sorted(
-            counts.items(),
-            # returns tuple for each item, sorts by count, if a tie, sorts by label
-            key=lambda item: (-item[1]["count"], str(item[0]).lower())
-        )
+        sorted_items = sorter.quicksort(list(counts.items()))
         analysis[header] = dict(sorted_items)
 
     return analysis
