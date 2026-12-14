@@ -43,6 +43,9 @@ def count_entries_containing(headers, rows, column, data, case_sensitive = False
 
     return total
 
+# Params: headers, rows, target column, desired data, case_sensitivty
+# Returns: Filtered rows
+# Purpose: Filter rows by desired data in desired column
 def filter_rows_matching(headers, rows, column, data, case_sensitive=False):
     column_index = headers.index(column)
     target = data if case_sensitive else data.strip().lower()
@@ -59,14 +62,21 @@ def filter_rows_matching(headers, rows, column, data, case_sensitive=False):
 
     return matching_rows
 
+# Params: headers, rows, target column
+# Returns: List of sorted columns
+# Purpose: Sort rows by values in target column
 def sort_rows_by_column(headers, rows, column):
+    # Index of target column
     column_index = headers.index(column)
+
+    # Collect non-empty stripped values from rows that have enough column
     values = [
         row[column_index].strip()
         for row in rows
         if len(row) > column_index and row[column_index].strip()
     ]
 
+    # Assume column is numeric, unless fails float conversion
     numeric = True
     for value in values:
         try:
@@ -75,16 +85,23 @@ def sort_rows_by_column(headers, rows, column):
             numeric = False
             break
 
+    # Sort key for quicksort
     def sort_key(row):
+        # Missing column (1, 0) or (1, "") if not numeric
         if len(row) <= column_index:
             return (1, 0 if numeric else "")
 
         value = row[column_index].strip()
+        # Blank/whitespace cell (1, 0) or (1, "") if not numeric
         if not value:
             return (1, 0 if numeric else "")
 
+        # Non empty cells (0, float value), if not numeric (0, value.casefold()) to it sorts case insensitively
         return (0, float(value) if numeric else value.casefold())
 
+        # The 0 and 1 act as priority flags, 1 for empty or missing, 0 for populated, so that populated / valid rows appear first when sorted. 
+
+    # Quicksort using our key
     return sorter.quicksort(rows, key=sort_key)
 
 # Params: headers, rows, column, data, case sensitivty, columns to ignore
@@ -142,14 +159,17 @@ def analyse_entries_containing(headers, rows, column, data, case_sensitive = Fal
 
     return analysis
 
-def average_entries_containing(headers, rows, column, data, case_sensitive=False, ignored_columns=[""], average_rows=["latitude", "longitude", "parcel_weight_kgz`x", "distance_km", "attempts", "delivery_cost"]):
+# Params: headers, rows, target column, target data, case sensitivity, columns to ignore, columns to columns to average
+# Returns: dictionary of (column name, averaged data) 
+#
+def average_entries_containing(headers, rows, column, data, case_sensitive=False, ignored_columns=[""], average_columns=["latitude", "longitude", "parcel_weight_kgz`x", "distance_km", "attempts", "delivery_cost"]):
     ignored_set = set(ignored_columns)
 
     # Filter rows
     matching_rows = filter_rows_matching(headers, rows, column, data, case_sensitive)
 
     averages = {}
-    for column_name in average_rows:
+    for column_name in average_columns:
         # Skip if should be ignored or missing
         if(column_name in ignored_set or column_name not in headers):
             continue
@@ -158,7 +178,7 @@ def average_entries_containing(headers, rows, column, data, case_sensitive=False
         values = []
 
         for row in matching_rows:
-            # If row doesn't have  that index column, skip it
+            # If row doesn't have that index column, skip it
             if(len(row) <= column_index):
                 continue
 

@@ -3,6 +3,7 @@ import input_helper
 
 FILE_PATH = "deliveries.csv"
 INPUT_STYLE = ">> "
+
 def main():
     try:
         headers, rows = csv.read_csv(FILE_PATH)
@@ -16,7 +17,7 @@ def main():
         "View columns",
         "Count entries",
         "Count entries where <column> matches <data>",
-        "View entries where <column> matches <data>",
+        "Filter by entries where <column> matches <data>",
         "Analyse entries where <column> matches <data>",
         "View averages of <columns> where <column> matches <data>",
         "Sort records by column"
