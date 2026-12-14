@@ -176,7 +176,6 @@ def average_entries_containing(headers, rows, column, data, case_sensitive=False
         # Calculate averages for each column
         # Round to 2 d.p. the sum of values / total values
         # If values is missing, None instead
-
         if numeric_values:
             averages[column_name] = round(sum(numeric_values) / len(numeric_values), 2)
         elif non_numeric_counts:

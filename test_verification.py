@@ -3,6 +3,7 @@ import pandas as pd
 
 import parse_csv
 import sorter
+import analysis
 
 FILE_PATH = "deliveries.csv"
 
@@ -22,10 +23,10 @@ def test_count_and_filter_match_pandas():
     pandas_file = load_pandas_df()
     headers, rows = parse_csv.read_csv(FILE_PATH)
 
-    custom_count = parse_csv.count_entries_containing(headers, rows, "priority", "Urgent")
+    custom_count = analysis.count_entries_containing(headers, rows, "priority", "Urgent")
     pandas_count = int((pandas_file["priority"].str.strip().str.lower() == "urgent").sum())
 
-    filtered_rows = parse_csv.filter_rows_matching(headers, rows, "priority", "Urgent")
+    filtered_rows = analysis.filter_rows_matching(headers, rows, "priority", "Urgent")
 
     # Manual count
     assert custom_count == 205
@@ -38,12 +39,12 @@ def test_averages_match_pandas_and_numpy():
     pandas_file = load_pandas_df()
     headers, rows = parse_csv.read_csv(FILE_PATH)
 
-    custom_averages = parse_csv.average_entries_containing(
+    custom_averages = analysis.average_entries_containing(
         headers,
         rows,
         "priority",
         "Urgent",
-        average_rows=["parcel_weight_kg", "distance_km", "attempts", "delivery_cost"],
+        average_columns=["parcel_weight_kg", "distance_km", "attempts", "delivery_cost"],
     )
 
     # Urgent rows
@@ -61,7 +62,7 @@ def test_analyse_counts_match_pandas():
     pandas_file = load_pandas_df()
     headers, rows = parse_csv.read_csv(FILE_PATH)
 
-    result = parse_csv.analyse_entries_containing(headers, rows, "priority", "Urgent")
+    result = analysis.analyse_entries_containing(headers, rows, "priority", "Urgent")
     urgent_pandas_rows = pandas_file[pandas_file["priority"] == "Urgent"]
 
     # Get counts from custom method and from pandas
@@ -88,6 +89,6 @@ def test_sort_rows_by_column_sorts_numeric_values_and_preserves_input():
     headers = ["name", "attempts"]
     rows = [["A", "10"], ["B", "2"], ["C", "1"]]
 
-    sorted_rows = parse_csv.sort_rows_by_column(headers, rows, "attempts")
+    sorted_rows = analysis.sort_rows_by_column(headers, rows, "attempts")
 
     assert sorted_rows == [["C", "1"], ["B", "2"], ["A", "10"]]
