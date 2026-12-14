@@ -35,6 +35,7 @@ def test_count_and_filter_match_pandas():
     # Filtered rows count compared to pandas
     assert len(filtered_rows) == pandas_count    
 
+# Test the averages of a few columns
 def test_averages_match_pandas_and_numpy():
     pandas_file = load_pandas_df()
     headers, rows = parse_csv.read_csv(FILE_PATH)
@@ -58,6 +59,7 @@ def test_averages_match_pandas_and_numpy():
     assert custom_averages["distance_km"] == expected_dist
     assert custom_averages["attempts"] == expected_attempts
 
+# Test some of the analysis columns against pandas
 def test_analyse_counts_match_pandas():
     pandas_file = load_pandas_df()
     headers, rows = parse_csv.read_csv(FILE_PATH)
@@ -66,6 +68,7 @@ def test_analyse_counts_match_pandas():
     urgent_pandas_rows = pandas_file[pandas_file["priority"] == "Urgent"]
 
     # Get counts from custom method and from pandas
+    # Dict of {status value: count} e.g. {failed, 100}, {success, 50}
     expected_status_counts = urgent_pandas_rows["status"].value_counts().to_dict()
     actual_status_counts = {
         status: stats["count"] for status, stats in result["status"].items()
@@ -87,8 +90,8 @@ def test_quicksort_matches_sorted_order():
 
 def test_sort_rows_by_column_sorts_numeric_values_and_preserves_input():
     headers = ["name", "attempts"]
-    rows = [["A", "10"], ["B", "2"], ["C", "1"]]
+    rows = [["A", "10"], ["B", "2"], ["C", "1"], ["D", "5"]]
 
     sorted_rows = analysis.sort_rows_by_column(headers, rows, "attempts")
 
-    assert sorted_rows == [["C", "1"], ["B", "2"], ["A", "10"]]
+    assert sorted_rows == [["C", "1"], ["B", "2"], ["D", "5"], ["A", "10"]]
