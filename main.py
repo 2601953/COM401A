@@ -1,4 +1,5 @@
 import parse_csv as csv
+import analysis as anyl
 import input_helper
 
 FILE_PATH = "deliveries.csv"
@@ -44,13 +45,13 @@ def main():
                 column = input_helper.get_string(headers)
                 print("What data would you like to search for?")
                 data = input(INPUT_STYLE)
-                print(f"\n{csv.count_entries_containing(headers, rows, column, data)}/{csv.record_count(rows)} entries contain {data} in the {column} column.")
+                print(f"\n{anyl.count_entries_containing(headers, rows, column, data)}/{csv.record_count(rows)} entries contain {data} in the {column} column.")
             case 3:
                 print("Which column would you like to check?")
                 column = input_helper.get_string(headers)
                 print("What data would you like to search for?")
                 data = input(INPUT_STYLE)
-                matching_rows = csv.filter_rows_matching(headers, rows, column, data)
+                matching_rows = anyl.filter_rows_matching(headers, rows, column, data)
                 print(headers)
                 for row in matching_rows:
                     print(row)
@@ -60,7 +61,7 @@ def main():
                 print("What data would you like to search for?")
                 data = input(INPUT_STYLE)
                 print(f"\nOut of all entries where {column} contains {data}")
-                analysis = csv.analyse_entries_containing(headers, rows, column, data)
+                analysis = anyl.analyse_entries_containing(headers, rows, column, data)
 
                 has_any_data = any(bool(counts) for counts in analysis.values())
                 if(not has_any_data):
@@ -79,7 +80,7 @@ def main():
                 print("What data would you like to search for?")
                 data = input(INPUT_STYLE)
                 
-                averages = csv.average_entries_containing(headers, rows, column, data)
+                averages = anyl.average_entries_containing(headers, rows, column, data)
 
                 print(f"\nAverages where {column} contains {data}:")
                 if not averages:
@@ -91,7 +92,7 @@ def main():
             case 6:
                 print("Which column would you like to sort by?")
                 column = input_helper.get_string(headers, INPUT_STYLE)
-                sorted_rows = csv.sort_rows_by_column(headers, rows, column)
+                sorted_rows = anyl.sort_rows_by_column(headers, rows, column)
                 print(headers)
                 for row in sorted_rows:
                     print(row)
